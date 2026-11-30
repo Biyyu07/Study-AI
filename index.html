@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study.ai</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5ff;--sf:#fff;--tx:#1c1f3a;--mu:#6a6f8c;--ac:#5b4bf0;--ac2:#ffb547;--soft:#ece9ff;--bd:#e3e1f5;--ok:#17a566;--er:#e5484d;--sh:0 8px 30px rgba(60,50,160,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#12122a;--sf:#1b1b38;--tx:#ececff;--mu:#a0a3c8;--ac:#8b7dff;--ac2:#ffc266;--soft:#26264d;--bd:#2f2f5a;--ok:#3ddc97;--er:#ff7a7f;--sh:none}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 40px}
+h1,h2,h3{line-height:1.25;margin:.3em 0}
+.logo{font-weight:800;font-size:22px;color:var(--ac)}.logo span{color:var(--ac2)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:22px;margin:14px 0;box-shadow:var(--sh)}
+.btn,.ghost{display:inline-block;border:0;border-radius:14px;padding:12px 20px;font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.btn{background:linear-gradient(135deg,var(--ac),#8a6bff);color:#fff}
+.ghost{background:var(--soft);color:var(--ac)}
+.btn:disabled,.ghost:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+input,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);font:inherit;margin:6px 0 12px}
+textarea{min-height:150px;resize:vertical}
+label{font-weight:700;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.note{color:var(--mu);font-size:14px}.center{text-align:center}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+nav a.l{color:var(--mu);text-decoration:none;font-weight:700;font-size:14px;margin-left:14px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;padding:30px 0}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:center}
+.hero .chips{justify-content:flex-start}
+.chip{background:var(--soft);color:var(--ac);padding:6px 14px;border-radius:99px;font-weight:700;font-size:13px}
+.sec{padding:34px 0}.sec h2{font-size:26px;font-weight:800;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
+.grid .card{margin:0}.grid h3{font-size:17px}.grid p{margin:.3em 0 0;color:var(--mu);font-size:14px}
+details{border-bottom:1px solid var(--bd);padding:12px 0}summary{font-weight:700;cursor:pointer}details p{color:var(--mu);margin:8px 0 0}
+.foot{border-top:1px solid var(--bd);padding:22px 0;text-align:center;color:var(--mu);font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}
+.tab{background:var(--sf);border:1.5px solid var(--bd);color:var(--mu);border-radius:99px;padding:9px 18px;font:700 14px "Plus Jakarta Sans",sans-serif;white-space:nowrap;cursor:pointer}
+.tab.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.hide{display:none!important}
+.msg{min-height:1.5em;color:var(--er);font-weight:500}
+.file{display:block;border:2px dashed var(--bd);border-radius:14px;padding:16px;margin:6px 0 12px;text-align:center;color:var(--mu);cursor:pointer}
+.file input{display:none}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--soft);color:var(--ac);font-weight:800}
+.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--bd);color:var(--tx);border-radius:14px;padding:12px 14px;margin:8px 0;font:500 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.no{border-color:var(--er);background:color-mix(in srgb,var(--er) 14%,transparent)}
+.ex{color:var(--mu);font-size:15px}
+.big{font-size:54px;font-weight:800;color:var(--ac)}
+.flip{min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:center;background:linear-gradient(135deg,var(--soft),var(--sf));border:1.5px solid var(--bd);border-radius:22px;padding:26px;margin:12px 0;cursor:pointer;box-shadow:var(--sh)}
+.flip small{color:var(--ac);font-weight:700}.flip b{font-size:19px}
+#map{width:100%;height:auto;background:var(--sf);border:1px solid var(--bd);border-radius:20px}
+#map text{font:700 13px "Plus Jakarta Sans",sans-serif}
+.ringbox{position:relative;width:240px;height:240px;margin:6px auto}
+.ringbox svg{transform:rotate(-90deg)}
+.ringbox #clock{position:absolute;top:0;left:0;right:0;bottom:0;display:grid;place-items:center;font-size:48px;font-weight:800}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.item .ghost{padding:8px 14px;font-size:13px}
+.chat{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px}
+.bub{max-width:85%;padding:10px 14px;border-radius:16px;white-space:pre-wrap}
+.bub.u{align-self:flex-end;background:var(--ac);color:#fff}.bub.a{align-self:flex-start;background:var(--soft)}
+.av{width:64px;height:64px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;margin:0 auto 6px}
+.stat{text-align:center;margin-top:12px}.stat div{background:var(--soft);border-radius:14px;padding:12px}.stat b{display:block;font-size:22px;color:var(--ac)}.stat span{font-size:12px;color:var(--mu)}
+.danger{border-color:var(--er)}
+</style>
+</head>
+<body>
+<div class="wrap">
+{% if not user %}
+<nav><div class="logo">Study<span>.ai</span></div><div><a class="l" href="#cara">Cara kerja</a><a class="l" href="#fitur">Fitur</a><a class="l" href="#faq">FAQ</a></div></nav>
+<div class="hero">
+ <div>
+  <h1>Belajar apa saja, jadi lebih singkat.</h1>
+  <p class="note" style="font-size:17px">Unggah catatan, PDF, rekaman kuliah, video, atau tulis topik saja. Study.ai membuatkan ringkasan, mindmap, kuis, kartu belajar, dan tutor AI untukmu.</p>
+  <div class="chips"><span class="chip">Gratis dipakai</span><span class="chip">Bahasa Indonesia</span><span class="chip">Tanpa instal</span></div>
+ </div>
+ <div class="card" id="auth">
+  <h2>Mulai belajar</h2>
+  {% if google or facebook %}
+  <div class="row">
+   {% if google %}<a class="ghost" href="/auth/google">Lanjutkan dengan Google</a>{% endif %}
+   {% if facebook %}<a class="ghost" href="/auth/facebook">Lanjutkan dengan Facebook</a>{% endif %}
+  </div>
+  <p class="note center">atau pakai email</p>
+  {% endif %}
+  <form method="post">
+   <label>Email<input name="email" type="email" required autocomplete="email"></label>
+   <label>Kata sandi (min. 8 karakter)<input name="password" type="password" required autocomplete="current-password"></label>
+   <div class="row"><button class="btn" formaction="/masuk">Masuk</button><button class="ghost" formaction="/daftar">Daftar akun</button></div>
+  </form>
+  <p class="msg">{{ error or "" }}</p>
+ </div>
+</div>
+
+<div class="sec" id="cara">
+ <h2>Cara kerja</h2>
+ <div class="grid">
+  <div class="card"><span class="num">1</span><h3>Masukkan materi</h3><p>Tulis topik, tempel teks, unggah file, atau tempel tautan YouTube.</p></div>
+  <div class="card"><span class="num">2</span><h3>AI mengolahnya</h3><p>Dalam sekitar satu menit, materi berubah menjadi alat belajar yang siap pakai.</p></div>
+  <div class="card"><span class="num">3</span><h3>Belajar dan uji diri</h3><p>Baca ringkasan, kerjakan kuis, balik kartu, dan tanya tutor kapan saja.</p></div>
+ </div>
+</div>
+
+<div class="sec" id="fitur">
+ <h2>Semua yang kamu butuhkan untuk belajar</h2>
+ <div class="grid">
+  <div class="card"><h3>Ringkasan per bab</h3><p>Isi materi dipadatkan jadi bab-bab yang mudah dibaca.</p></div>
+  <div class="card"><h3>Panduan belajar</h3><p>Poin kunci, istilah penting, dan tips belajar dari materimu.</p></div>
+  <div class="card"><h3>Mindmap</h3><p>Lihat hubungan antar konsep dalam satu gambar.</p></div>
+  <div class="card"><h3>Kuis 50 soal</h3><p>Soal pilihan ganda dengan penjelasan di setiap jawaban.</p></div>
+  <div class="card"><h3>Kartu belajar</h3><p>Balik kartu untuk menghafal definisi dan konsep.</p></div>
+  <div class="card"><h3>Tutor AI</h3><p>Tanya apa pun tentang materimu dan dapat jawaban yang sabar.</p></div>
+  <div class="card"><h3>Timer fokus</h3><p>Atur waktu fokus dan istirahat sesuai ritmemu.</p></div>
+  <div class="card"><h3>Riwayat materi</h3><p>Semua materi tersimpan di akunmu dan bisa dibuka lagi.</p></div>
+ </div>
+ <p class="center note" style="margin-top:18px">Format yang didukung</p>
+ <div class="chips"><span class="chip">PDF</span><span class="chip">Word</span><span class="chip">PowerPoint</span><span class="chip">TXT</span><span class="chip">Foto catatan</span><span class="chip">Audio</span><span class="chip">Video</span><span class="chip">YouTube</span></div>
+</div>
+
+<div class="sec" id="faq">
+ <h2>Pertanyaan umum</h2>
+ <details><summary>Apakah Study.ai gratis?</summary><p>Ya, saat ini gratis dengan batas pemakaian harian supaya layanan tetap bisa dipakai semua orang.</p></details>
+ <details><summary>Apakah hasilnya selalu benar?</summary><p>Tidak selalu. AI bisa menyederhanakan atau keliru, jadi cek kembali dengan sumber aslimu, terutama untuk ujian.</p></details>
+ <details><summary>Bagaimana dengan data saya?</summary><p>Materimu dikirim ke Google Gemini untuk diolah. Jangan unggah data pribadi atau rahasia. Kamu bisa menghapus materi atau seluruh akunmu kapan saja di menu Profil.</p></details>
+ <details><summary>Boleh unggah video atau rekaman kuliah?</summary><p>Boleh. Audio dan video ditranskripsikan dulu, lalu dirangkum. File yang panjang butuh waktu lebih lama.</p></details>
+</div>
+<div class="foot">Study.ai. Dibuat untuk membantu belajar, bukan menggantikannya.</div>
+
+{% else %}
+<div class="top"><div class="logo">Study<span>.ai</span></div><div><span class="note">Halo, {{ user["name"] }}</span> <a class="ghost" href="/keluar">Keluar</a></div></div>
+<div class="tabs">
+ <button class="tab on" data-t="t1">Materi</button><button class="tab" data-t="t2">Ringkasan</button><button class="tab" data-t="t3">Mindmap</button><button class="tab" data-t="t4">Kuis</button><button class="tab" data-t="t5">Kartu</button><button class="tab" data-t="t6">Tutor</button><button class="tab" data-t="t7">Fokus</button><button class="tab" data-t="t8">Profil</button>
+</div>
+<div id="t1" class="pane">
+ <div class="card">
+  <h2>Apa yang mau kamu pelajari?</h2>
+  <label>Tulis topik atau tempel materi<textarea id="src" placeholder="Contoh: Fotosintesis kelas 8"></textarea></label>
+  <label class="file"><input type="file" id="file"><span id="fn">Pilih file (PDF, Word, PPT, foto, audio, video)</span></label>
+  <label>Atau tautan YouTube<input id="yt" type="url" placeholder="https://www.youtube.com/watch?v=..."></label>
+  <button class="btn" id="go" onclick="proses()">Rangkum materiku</button>
+  <p class="msg" id="msg"></p>
+ </div>
+ <div class="card"><h3>Materi sebelumnya</h3><div id="rw"><p class="note">Memuat...</p></div></div>
+</div>
+<div id="t2" class="pane hide"><div id="sum"><div class="card note center">Ringkasan akan muncul di sini setelah kamu merangkum materi.</div></div></div>
+<div id="t3" class="pane hide"><div id="mm"><div class="card note center">Mindmap akan muncul di sini.</div></div></div>
+<div id="t4" class="pane hide"><div id="qz"><div class="card note center">Kuis akan muncul di sini.</div></div></div>
+<div id="t5" class="pane hide"><div id="fc"><div class="card note center">Kartu belajar akan muncul di sini.</div></div></div>
+<div id="t6" class="pane hide card">
+ <h2>Tutor AI</h2>
+ <div class="chat" id="cb"><div class="bub a">Halo! Rangkum materi dulu, lalu tanya aku apa saja tentang materinya.</div></div>
+ <div class="chips" style="margin:8px 0"><button class="ghost" onclick="kirim('Jelaskan dengan contoh sederhana')">Beri contoh</button><button class="ghost" onclick="kirim('Buatkan analogi untuk konsep utamanya')">Buat analogi</button><button class="ghost" onclick="kirim('Apa yang paling sering keluar di ujian?')">Prediksi ujian</button></div>
+ <div class="row"><input id="ci" placeholder="Tulis pertanyaanmu..." onkeydown="if(event.key==='Enter')kirim()" style="flex:4 1 200px"><button class="btn" id="cs" onclick="kirim()">Kirim</button></div>
+</div>
+<div id="t7" class="pane hide card center">
+ <div class="note" id="mode">Waktu fokus</div>
+ <div class="ringbox">
+  <svg width="240" height="240" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="var(--soft)" stroke-width="12"/><circle id="ring" cx="100" cy="100" r="90" fill="none" stroke="var(--ac)" stroke-width="12" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="0"/></svg>
+  <div id="clock">25:00</div>
+ </div>
+ <div class="row" style="justify-content:center"><button class="btn" id="ts" onclick="toggleT()">Mulai</button><button class="ghost" onclick="resetT()">Atur ulang</button></div>
+ <div class="row" style="margin-top:16px;text-align:left">
+  <label>Fokus (menit)<input id="fm" type="number" min="1" max="180" value="25"></label>
+  <label>Istirahat (menit)<input id="bm" type="number" min="1" max="60" value="5"></label>
+ </div>
+ <p class="note" id="rounds">Sesi fokus selesai: 0</p>
+</div>
+<div id="t8" class="pane hide">
+ <div class="card center" id="pf"><p class="note">Memuat profil...</p></div>
+ <div class="card"><h3>Ubah nama</h3><input id="nm" maxlength="40"><button class="ghost" onclick="simpanNama()">Simpan nama</button></div>
+ <div class="card"><h3>Kata sandi</h3>
+  <div id="lamaw"><label>Kata sandi lama<input id="pl" type="password" autocomplete="current-password"></label></div>
+  <label>Kata sandi baru (min. 8 karakter)<input id="pb" type="password" autocomplete="new-password"></label>
+  <button class="ghost" onclick="simpanSandi()">Simpan kata sandi</button>
+ </div>
+ <p class="msg" id="pmsg"></p>
+ <div class="card danger"><h3>Hapus akun</h3><p class="note">Akun dan semua materimu dihapus permanen. Ketik HAPUS untuk melanjutkan.</p><input id="hk" placeholder="HAPUS"><button class="ghost" style="color:var(--er)" onclick="hapusAkun()">Hapus akun saya</button></div>
+</div>
+{% endif %}
+</div>
+{% if user %}
+{% raw %}
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const api=async(u,b,m)=>{const r=await fetch(u,{method:m||(b?"POST":"GET"),headers:b?{"Content-Type":"application/json"}:{},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||"Terjadi kesalahan.");return j};
+let D=null,qi=0,sc=0,ci=0,fl=false,chat=[];
+
+function go(t){$$(".tab").forEach(x=>x.classList.toggle("on",x.dataset.t===t));$$(".pane").forEach(p=>p.classList.toggle("hide",p.id!==t));
+ if(t==="t8")muatProfil();if(t==="t1")muatRiwayat()}
+$$(".tab").forEach(b=>b.onclick=()=>go(b.dataset.t));
+$("#file").onchange=e=>{const f=e.target.files[0];$("#fn").textContent=f?f.name:"Pilih file (PDF, Word, PPT, foto, audio, video)"};
+
+async function proses(){
+ const t=$("#src").value.trim(),f=$("#file").files[0],y=$("#yt").value.trim(),m=$("#msg"),b=$("#go");
+ if(!t&&!f&&!y){m.textContent="Tulis topik, unggah file, atau tempel tautan YouTube dulu ya.";return}
+ const st=["Membaca materimu...","Menyusun ringkasan dan panduan...","Menggambar mindmap...","Menulis 50 soal latihan..."];let i=0;
+ b.disabled=true;m.style.color="var(--mu)";m.textContent=st[0];
+ const iv=setInterval(()=>{i=Math.min(i+1,st.length-1);m.textContent=st[i]},12000);
+ try{
+  const fd=new FormData();fd.append("teks",t);fd.append("yt",y);if(f)fd.append("file",f);
+  const r=await fetch("/api/proses",{method:"POST",body:fd}),j=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(j.error||"Server belum merespons. Coba lagi sebentar.");
+  D=j;all();go("t2");m.textContent="";
+ }catch(e){m.style.color="var(--er)";m.textContent=e.message}
+ clearInterval(iv);b.disabled=false;
+}
+function all(){renderSum();renderMap();startQ();ci=0;fl=false;renderCard();chat=[];$("#cb").innerHTML='<div class="bub a">Materi siap! Tanya aku apa saja tentang "'+esc(D.judul)+'".</div>'}
+api("/api/hasil").then(j=>{if(j&&j.bab){D=j;all()}}).catch(()=>{});
+muatRiwayat();
+
+async function muatRiwayat(){try{const L=await api("/api/riwayat");$("#rw").innerHTML=L.length?L.map(x=>`<div class="item"><div><b>${esc(x.judul)}</b><div class="note">${esc(x.dibuat)}</div></div><div><button class="ghost" onclick="buka(${x.id})">Buka</button> <button class="ghost" onclick="hapus(${x.id})">Hapus</button></div></div>`).join(""):'<p class="note">Belum ada materi tersimpan.</p>'}catch(e){}}
+async function buka(id){try{D=await api("/api/materi/"+id);all();go("t2")}catch(e){alert(e.message)}}
+async function hapus(id){if(confirm("Hapus materi ini?")){await api("/api/materi/"+id,null,"DELETE");muatRiwayat()}}
+
+function renderSum(){
+ const P=D.panduan||{},li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+ $("#sum").innerHTML=`<h2>${esc(D.judul)}</h2>`+D.bab.map((b,i)=>`<div class="card"><span class="num">${i+1}</span><h3>${esc(b.judul)}</h3><p>${esc(b.ringkasan)}</p></div>`).join("")
+  +(P.poin_kunci?`<div class="card"><h3>Poin kunci</h3><ul>${li(P.poin_kunci)}</ul></div>`:"")
+  +(P.istilah?`<div class="card"><h3>Istilah penting</h3>`+P.istilah.map(x=>`<p><b>${esc(x.kata)}</b>: ${esc(x.arti)}</p>`).join("")+`</div>`:"")
+  +(P.tips?`<div class="card"><h3>Tips belajar</h3><ul>${li(P.tips)}</ul></div>`:"");
+}
+
+function renderMap(){
+ const W=1000,H=760,cx=W/2,cy=H/2,root=D.mindmap,ch=root.children||[],n=ch.length||1;
+ const pal=["#5b4bf0","#e5784d","#17a566","#d99a1c","#2b7fb0","#c2457f","#7a5bb8","#3c8a8a"];
+ const box=(x,y,t,c)=>{const w=Math.min(t.length*7.6+22,190),tt=t.length>26?t.slice(0,25)+"…":t;
+  return `<g><rect x="${x-w/2}" y="${y-16}" width="${w}" height="32" rx="16" fill="${c}"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff"><title>${esc(t)}</title>${esc(tt)}</text></g>`};
+ let L="",N="";
+ ch.forEach((c,i)=>{
+  const a=2*Math.PI*i/n-Math.PI/2,x=cx+Math.cos(a)*200,y=cy+Math.sin(a)*190,col=pal[i%pal.length];
+  L+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="3"/>`;
+  const k=c.children||[],sp=Math.min(.9,Math.max(.3,k.length*.2));
+  k.forEach((g,j)=>{
+   const b=a+(k.length>1?(j/(k.length-1)-.5)*sp*2:0),gx=cx+Math.cos(b)*350,gy=cy+Math.sin(b)*320;
+   L+=`<line x1="${x}" y1="${y}" x2="${gx}" y2="${gy}" stroke="${col}" stroke-width="1.6" opacity=".6"/>`;
+   N+=box(gx,gy,g.label,col+"cc");
+  });
+  N+=box(x,y,c.label,col);
+ });
+ N+=box(cx,cy,root.label,"#1c1f3a");
+ $("#mm").innerHTML=`<svg id="map" viewBox="0 0 ${W} ${H}">${L}${N}</svg><p class="note center">Arahkan kursor ke simpul untuk membaca teks lengkap.</p>`;
+}
+
+function startQ(){qi=0;sc=0;showQ()}
+function nextQ(){qi++;showQ()}
+function showQ(){
+ const Q=D.quiz||[],q=Q[qi],el=$("#qz");
+ if(!Q.length){el.innerHTML='<div class="card note center">Belum ada soal.</div>';return}
+ if(qi>=Q.length){el.innerHTML=`<div class="card center"><h2>Skor kamu</h2><div class="big">${sc} / ${Q.length}</div><p>${Math.round(sc/Q.length*100)}% benar. ${sc/Q.length>=.8?"Keren banget!":"Ayo ulangi, pasti naik."}</p><button class="btn" onclick="startQ()">Ulangi kuis</button></div>`;return}
+ el.innerHTML=`<div class="card"><div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><p class="note">Soal ${qi+1} dari ${Q.length}</p><h3>${esc(q.q)}</h3>`+q.o.map((o,j)=>`<button class="opt" onclick="pick(${j})">${esc(o)}</button>`).join("")+`<div id="fb"></div></div>`;
+}
+function pick(j){
+ const q=D.quiz[qi],bs=$$(".opt");if(bs[0].disabled)return;
+ bs.forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add("ok");else if(k===j)b.classList.add("no")});
+ if(j===q.a)sc++;
+ $("#fb").innerHTML=`<p class="ex">${j===q.a?"Benar! ":"Belum tepat. "}${esc(q.e||"")}</p><button class="btn" onclick="nextQ()">${qi+1>=D.quiz.length?"Lihat skor":"Lanjut"}</button>`;
+}
+
+function renderCard(){
+ const Q=D.quiz||[],el=$("#fc");
+ if(!Q.length){el.innerHTML='<div class="card note center">Belum ada kartu.</div>';return}
+ const q=Q[ci];
+ el.innerHTML=`<p class="note center">Kartu ${ci+1} dari ${Q.length}. Ketuk kartu untuk membaliknya.</p><div class="flip" onclick="flipC()">${fl?`<small>Jawaban</small><b>${esc(q.o[q.a])}</b><p class="ex">${esc(q.e||"")}</p>`:`<small>Pertanyaan</small><b>${esc(q.q)}</b>`}</div><div class="row"><button class="ghost" onclick="mv(-1)">Sebelumnya</button><button class="btn" onclick="mv(1)">Berikutnya</button></div>`;
+}
+function flipC(){fl=!fl;renderCard()}
+function mv(d){const n=D.quiz.length;ci=(ci+d+n)%n;fl=false;renderCard()}
+
+function ctx(){return D?D.judul+"\n"+D.bab.map(b=>b.judul+": "+b.ringkasan).join("\n"):""}
+function bubble(r,t){const c=$("#cb");c.insertAdjacentHTML("beforeend",`<div class="bub ${r}">${esc(t)}</div>`);c.scrollTop=c.scrollHeight}
+async function kirim(teks){
+ const i=$("#ci"),t=(teks||i.value).trim();if(!t)return;
+ if(!D){bubble("a","Rangkum materi dulu di tab Materi, lalu tanya aku di sini ya.");return}
+ i.value="";bubble("u",t);const w=$("#cs");w.disabled=true;
+ try{const j=await api("/api/tutor",{pesan:t,konteks:ctx(),riwayat:chat});chat.push({r:"u",t:t},{r:"a",t:j.jawaban});bubble("a",j.jawaban)}catch(e){bubble("a",e.message)}
+ w.disabled=false;
+}
+
+function pm(t,e){const m=$("#pmsg");m.style.color=e?"var(--er)":"var(--ok)";m.textContent=t}
+async function muatProfil(){try{const s=await api("/api/saya");
+ $("#pf").innerHTML=`<div class="av">${esc((s.nama||"?")[0].toUpperCase())}</div><h2>${esc(s.nama)}</h2><p class="note">${esc(s.email)}</p><div class="row stat"><div><b>${s.materi_hari}/${s.batas}</b><span>Materi hari ini</span></div><div><b>${s.chat_hari}/${s.batas_chat}</b><span>Tanya tutor hari ini</span></div><div><b>${s.total_materi}</b><span>Total materi</span></div></div>`;
+ $("#nm").value=s.nama;$("#lamaw").classList.toggle("hide",!s.punya_sandi)}catch(e){pm(e.message,1)}}
+async function simpanNama(){try{await api("/api/profil",{nama:$("#nm").value});muatProfil();pm("Nama diperbarui.")}catch(e){pm(e.message,1)}}
+async function simpanSandi(){try{await api("/api/sandi",{lama:$("#pl").value,baru:$("#pb").value});$("#pl").value="";$("#pb").value="";muatProfil();pm("Kata sandi diperbarui.")}catch(e){pm(e.message,1)}}
+async function hapusAkun(){if($("#hk").value!=="HAPUS")return pm("Ketik HAPUS (huruf besar) untuk konfirmasi.",1);if(!confirm("Akun dan semua materi dihapus permanen. Lanjut?"))return;try{await api("/api/hapus-akun",{konfirmasi:"HAPUS"});location.href="/"}catch(e){pm(e.message,1)}}
+
+let tm={m:"f",left:1500,tot:1500,run:false,end:0,done:0,id:null};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const dur=m=>(m==="f"?+$("#fm").value||25:+$("#bm").value||5)*60;
+function draw(){$("#clock").textContent=fmt(tm.left);$("#mode").textContent=tm.m==="f"?"Waktu fokus":"Waktu istirahat";
+ $("#ring").style.strokeDashoffset=565.5*(1-tm.left/tm.tot);$("#ts").textContent=tm.run?"Jeda":"Mulai";
+ $("#rounds").textContent="Sesi fokus selesai: "+tm.done;document.title=(tm.run?fmt(tm.left)+" · ":"")+"Study.ai"}
+function beep(){try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();o.stop(a.currentTime+.6)}catch(e){}}
+function tick(){
+ tm.left=Math.max(0,Math.round((tm.end-Date.now())/1000));
+ if(!tm.left){beep();if(tm.m==="f")tm.done++;tm.m=tm.m==="f"?"b":"f";tm.tot=tm.left=dur(tm.m);tm.end=Date.now()+tm.left*1000}
+ draw();
+}
+function toggleT(){
+ if(tm.run){clearInterval(tm.id);tm.run=false}
+ else{tm.end=Date.now()+tm.left*1000;tm.run=true;tm.id=setInterval(tick,500)}
+ draw();
+}
+function resetT(){clearInterval(tm.id);tm.run=false;tm.m="f";tm.tot=tm.left=dur("f");draw()}
+["fm","bm"].forEach(i=>{const e=$("#"+i);e.value=ls(i)||e.value;e.onchange=()=>{ls(i,e.value);if(!tm.run){tm.tot=tm.left=dur(tm.m);draw()}}});
+tm.tot=tm.left=dur("f");draw();
+</script>
+{% endraw %}
+{% endif %}
+</body>
+</html>
